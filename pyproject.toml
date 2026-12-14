@@ -1,0 +1,13 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gcp-agentic-gateway-guardrails-evalops"
+version = "2.0.0"
+description = "Enterprise Agentic RAG platform unifying NeMo Guardrails, Portkey LLM Gateway, LangGraph Postgres memory, Eventarc ingestion, and RAGAS EvalOps on GCP."
+readme = "README.md"
+requires-python = ">=3.11"
+
+[tool.setuptools.packages.find]
+where = ["src"]

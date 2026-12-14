@@ -1,0 +1,54 @@
+steps:
+  - name: "gcr.io/cloud-builders/docker"
+    id: build-runtime-api
+    args:
+      - "build"
+      - "-t"
+      - "${_REGION}-docker.pkg.dev/${PROJECT_ID}/${_REPO_NAME}/runtime-api:latest"
+      - "-f"
+      - "build/containers/runtime-api.Dockerfile"
+      - "."
+
+  - name: "gcr.io/cloud-builders/docker"
+    id: build-ingestion-worker
+    args:
+      - "build"
+      - "-t"
+      - "${_REGION}-docker.pkg.dev/${PROJECT_ID}/${_REPO_NAME}/ingestion-worker:latest"
+      - "-f"
+      - "build/containers/ingestion-worker.Dockerfile"
+      - "."
+
+  - name: "gcr.io/cloud-builders/docker"
+    id: build-evalops-suite
+    args:
+      - "build"
+      - "-t"
+      - "${_REGION}-docker.pkg.dev/${PROJECT_ID}/${_REPO_NAME}/evalops-suite:latest"
+      - "-f"
+      - "build/containers/evalops-suite.Dockerfile"
+      - "."
+
+  - name: "gcr.io/cloud-builders/docker"
+    id: build-chat-console
+    args:
+      - "build"
+      - "-t"
+      - "${_REGION}-docker.pkg.dev/${PROJECT_ID}/${_REPO_NAME}/chat-console:latest"
+      - "-f"
+      - "build/containers/chat-console.Dockerfile"
+      - "."
+
+substitutions:
+  _REGION: us-central1
+  _REPO_NAME: agentic-evalops-images
+
+images:
+  - "${_REGION}-docker.pkg.dev/${PROJECT_ID}/${_REPO_NAME}/runtime-api:latest"
+  - "${_REGION}-docker.pkg.dev/${PROJECT_ID}/${_REPO_NAME}/ingestion-worker:latest"
+  - "${_REGION}-docker.pkg.dev/${PROJECT_ID}/${_REPO_NAME}/evalops-suite:latest"
+  - "${_REGION}-docker.pkg.dev/${PROJECT_ID}/${_REPO_NAME}/chat-console:latest"
+
+timeout: "3600s"
+options:
+  logging: CLOUD_LOGGING_ONLY

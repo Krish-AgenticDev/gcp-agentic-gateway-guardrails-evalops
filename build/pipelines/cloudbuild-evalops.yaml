@@ -1,0 +1,20 @@
+steps:
+  - name: "gcr.io/cloud-builders/docker"
+    args:
+      - "build"
+      - "-t"
+      - "${_REGION}-docker.pkg.dev/${PROJECT_ID}/${_REPO_NAME}/evalops-suite:latest"
+      - "-f"
+      - "build/containers/evalops-suite.Dockerfile"
+      - "."
+
+substitutions:
+  _REGION: us-central1
+  _REPO_NAME: agentic-evalops-images
+
+images:
+  - "${_REGION}-docker.pkg.dev/${PROJECT_ID}/${_REPO_NAME}/evalops-suite:latest"
+
+timeout: "1800s"
+options:
+  logging: CLOUD_LOGGING_ONLY
